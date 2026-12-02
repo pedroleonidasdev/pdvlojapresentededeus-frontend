@@ -38,6 +38,7 @@ import {
   ArrowDownRight,
   CalendarDays,
   Trophy,
+  AlertTriangle,
 } from "lucide-react";
 
 const FORMAS: FormaPagamento[] = ["PIX", "DINHEIRO", "CARTAO_CREDITO", "CARTAO_DEBITO"];
@@ -1370,6 +1371,16 @@ export default function RelatoriosPage() {
                                 />
                               )}
                             </div>
+                            {conf.saldoEsperado < 0 && (
+                              <div className="flex items-start gap-2 rounded-lg bg-danger-light text-danger text-xs px-3 py-2 mt-2">
+                                <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+                                <span>
+                                  O esperado na gaveta ficou negativo: as saídas em dinheiro somam mais do que havia
+                                  no caixa. Provavelmente algum lançamento de despesa/sangria está com a forma de
+                                  pagamento ou o valor errado. Confira em Despesas.
+                                </span>
+                              </div>
+                            )}
                             <div className="flex items-center justify-between pt-2 mt-2 border-t border-dashed border-border text-xs">
                               <span className="text-muted">Esperado na gaveta</span>
                               <span className="font-mono">{formatarMoeda(conf.saldoEsperado)}</span>
