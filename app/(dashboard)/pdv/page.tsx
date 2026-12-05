@@ -582,7 +582,7 @@ export default function PdvPage() {
         </div>
 
         {/* Coluna do carrinho / recibo — painel fixo à direita em telas md+ */}
-        <div className="w-full md:w-[460px] md:min-w-[460px] md:max-w-[460px] xl:w-[500px] xl:min-w-[500px] xl:max-w-[500px] md:shrink-0 bg-surface border-t md:border-t-0 md:border-l border-border md:shadow-[-6px_0_14px_-8px_rgba(15,51,42,0.25)] flex flex-col min-h-0">
+        <div className="pdv-carrinho-panel w-full md:w-[460px] md:min-w-[460px] md:max-w-[460px] xl:w-[500px] xl:min-w-[500px] xl:max-w-[500px] md:shrink-0 bg-surface border-t md:border-t-0 md:border-l border-border md:shadow-[-6px_0_14px_-8px_rgba(15,51,42,0.25)] flex flex-col min-h-0">
           <div className="px-6 py-4 border-b border-border flex items-center gap-3 shrink-0 bg-gradient-to-r from-primary-soft to-surface">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary-dark text-white shadow-md shadow-primary/30 ring-1 ring-white/30">
               <ShoppingCart className="w-6 h-6" />
@@ -602,7 +602,7 @@ export default function PdvPage() {
           </div>
 
           {/* Lista de produtos: ocupa todo o espaço livre entre o cabeçalho e o bloco de desconto/pagamento. */}
-          <div className="flex flex-col flex-1 min-h-[96px] max-h-[240px] md:max-h-none overflow-y-auto px-6 py-3 bg-surface-alt/50 receipt-dashed">
+          <div className="pdv-carrinho-lista flex flex-col flex-1 min-h-[96px] max-h-[240px] md:max-h-none overflow-y-auto px-6 py-3 bg-surface-alt/50 receipt-dashed">
             {carrinho.length === 0 ? (
               <div className="flex-1 flex flex-col items-center justify-center py-3 text-center">
                 <span className="mb-2 flex h-12 w-12 items-center justify-center rounded-full border-2 border-dashed border-primary/30 bg-surface text-primary/50">
@@ -665,7 +665,7 @@ export default function PdvPage() {
           </div>
 
           {/* Fechamento da venda: desconto e pagamento rolam; total e ações ficam sempre visíveis no rodapé. */}
-          <div className="min-h-0 flex flex-col border-t border-border">
+          <div className="pdv-pagamento-area min-h-0 flex flex-col border-t border-border">
           <div className="flex-1 min-h-0 overflow-y-auto px-5 py-3 space-y-3">
             {/* Desconto */}
             <div>
@@ -731,7 +731,7 @@ export default function PdvPage() {
                       key={forma}
                       onClick={() => setFormaPagamento(forma)}
                       aria-pressed={formaPagamento === forma}
-                      className={`relative flex items-center gap-3 text-base font-bold py-3.5 px-4 rounded-xl border-2 transition ${formaPagamento === forma
+                      className={`relative flex items-center gap-2 md:gap-3 text-sm md:text-base font-bold py-3 md:py-3.5 px-3 md:px-4 rounded-xl border-2 transition ${formaPagamento === forma
                           ? COR_FORMA_PAGAMENTO[forma].ativo
                           : "border-border bg-surface text-muted hover:border-primary/40 hover:bg-background"
                         }`}
@@ -740,12 +740,12 @@ export default function PdvPage() {
                         const Icone = ICONE_FORMA[forma];
                         return <Icone className="w-5 h-5 shrink-0" />;
                       })()}
-                      <span className="truncate">{LABEL_FORMA_PAGAMENTO[forma]}</span>
-                      <kbd className="ml-auto shrink-0 rounded border border-current/20 px-2 py-1 text-xs font-bold opacity-80">
+                      <span className="min-w-0 flex-1 text-left leading-tight break-words">{LABEL_FORMA_PAGAMENTO[forma]}</span>
+                      <kbd className="hidden md:inline-flex ml-auto shrink-0 rounded border border-current/20 px-2 py-1 text-xs font-bold opacity-80">
                         {forma === "CARTAO_DEBITO" ? "F1" : forma === "CARTAO_CREDITO" ? "F2" : forma === "PIX" ? "F3" : "F4"}
                       </kbd>
                       {formaPagamento === forma && (
-                        <span className={`ml-auto flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-white ${COR_FORMA_PAGAMENTO[forma].ponto}`}>
+                        <span className={`absolute right-2 top-2 flex h-4 w-4 items-center justify-center rounded-full text-white ${COR_FORMA_PAGAMENTO[forma].ponto}`}>
                           <Check className="w-3 h-3" strokeWidth={3} />
                         </span>
                       )}
