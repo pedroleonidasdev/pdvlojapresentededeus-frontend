@@ -23,8 +23,8 @@ export default function PageHeader({
   const mostrarVoltar = pathname !== "/inicio";
 
   return (
-    <div className={`relative flex flex-col sm:flex-row sm:items-start justify-between gap-3 ${compact ? "px-4 py-2.5 sm:px-6 sm:py-3" : "px-4 py-4 sm:px-8 sm:py-6"} border-b border-border bg-surface overflow-hidden`}>
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-info to-accent" />
+    <div className={`pdv-page-header relative flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${compact ? "px-4 py-2.5 sm:px-6 sm:py-3" : "px-4 py-4 sm:px-8 sm:py-5"} border-b border-border/70 bg-surface/95 backdrop-blur-md overflow-hidden` }>
+      <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary via-accent to-primary" />
       <div className="min-w-0 flex items-start gap-2.5">
         {mostrarVoltar && (
           <button
@@ -41,13 +41,14 @@ export default function PageHeader({
             }}
             aria-label="Voltar"
             title="Voltar"
-            className="mt-0.5 shrink-0 p-2 -ml-2 rounded-lg text-muted hover:text-foreground hover:bg-background active:bg-border transition"
+            className="mt-0.5 shrink-0 p-2 -ml-2 rounded-xl text-muted hover:text-primary hover:bg-primary-soft active:bg-border transition"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
         )}
         <div className="min-w-0">
-          <h1 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground truncate">{title}</h1>
+          <div className="pdv-kicker mb-0.5">Presente de Deus</div>
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground truncate">{title}</h1>
           {subtitle && !compact && <p className="text-sm text-muted mt-0.5">{subtitle}</p>}
         </div>
       </div>

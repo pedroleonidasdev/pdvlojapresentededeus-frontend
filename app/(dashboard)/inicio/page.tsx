@@ -436,18 +436,18 @@ export default function InicioPage() {
   return (
     <div className="min-h-full flex flex-col">
       {/* ---------- Faixa de comando: saudação, relógio e situação do dia num relance ---------- */}
-      <div className="shrink-0 relative overflow-hidden bg-primary-dark text-white px-4 py-3 sm:px-8 sm:py-3.5">
+      <div className="shrink-0 relative overflow-hidden bg-gradient-to-br from-[#123F32] via-primary to-[#0C2D24] text-white px-4 py-4 sm:px-8 sm:py-5">
         <div
           aria-hidden
           className="absolute inset-0 opacity-70"
           style={{
             backgroundImage:
               "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
-            backgroundSize: "28px 28px",
+            backgroundSize: "36px 36px",
           }}
         />
-        <div aria-hidden className="absolute -left-24 -top-28 w-80 h-80 rounded-full bg-accent/25 blur-3xl" />
-        <div aria-hidden className="absolute -right-16 -bottom-32 w-96 h-96 rounded-full bg-info/35 blur-3xl" />
+        <div aria-hidden className="absolute -left-24 -top-28 w-80 h-80 rounded-full bg-accent/18 blur-3xl" />
+        <div aria-hidden className="absolute -right-16 -bottom-32 w-96 h-96 rounded-full bg-info/20 blur-3xl" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-accent/70 to-transparent" />
         <div className="relative max-w-7xl mx-auto flex flex-col gap-2.5">
           {/* linha 1: quem é + pergunta | relógio e data */}
@@ -587,7 +587,7 @@ export default function InicioPage() {
             {destaque && (
               <Link
                 href={destaque.href}
-                className="group relative overflow-hidden flex items-center justify-between gap-4 rounded-2xl bg-gradient-to-br from-primary via-primary to-primary-dark text-white p-4 sm:p-5 shadow-[0_14px_36px_-14px_rgba(15,51,42,0.7)] ring-1 ring-white/10 hover:-translate-y-0.5 hover:shadow-[0_18px_44px_-14px_rgba(15,51,42,0.85)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition"
+                className="group relative overflow-hidden flex items-center justify-between gap-4 rounded-2xl bg-gradient-to-br from-primary via-primary to-primary-dark text-white p-5 sm:p-6 shadow-[0_18px_42px_-18px_rgba(15,51,42,0.72)] ring-1 ring-white/10 hover:-translate-y-0.5 hover:shadow-[0_18px_44px_-14px_rgba(15,51,42,0.85)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition"
               >
                 <div
                   aria-hidden
@@ -595,12 +595,12 @@ export default function InicioPage() {
                   style={{
                     backgroundImage:
                       "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
-                    backgroundSize: "28px 28px",
+                    backgroundSize: "36px 36px",
                   }}
                 />
                 <div aria-hidden className="absolute -right-10 -top-14 w-52 h-52 rounded-full bg-accent/25 blur-2xl" />
                 <div className="relative flex items-center gap-4 min-w-0">
-                  <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-accent to-accent-dark text-primary-dark flex items-center justify-center shrink-0 shadow-lg shadow-accent/40 ring-1 ring-white/40">
+                  <div className="relative w-14 h-14 sm:w-[4.25rem] sm:h-[4.25rem] rounded-2xl bg-gradient-to-br from-accent to-accent-dark text-primary-dark flex items-center justify-center shrink-0 shadow-lg shadow-accent/40 ring-1 ring-white/40">
                     <span aria-hidden className="absolute inset-x-1.5 top-1 h-1/3 rounded-full bg-white/30 blur-[2px]" />
                     <destaque.icon className="relative w-7 h-7 sm:w-8 sm:h-8" strokeWidth={1.75} />
                   </div>
@@ -627,7 +627,7 @@ export default function InicioPage() {
                   {grupo.titulo}
                   <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-border to-transparent" />
                 </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
                   {grupo.itens.map((item) => {
                     const cor = CORES[item.href] ?? {
                       bg: "bg-gradient-to-br from-primary to-primary-dark",
@@ -640,7 +640,7 @@ export default function InicioPage() {
                       <Link
                         key={item.href}
                         href={item.href}
-                        className={`group relative flex items-center gap-3.5 rounded-2xl ${CARTAO_VIDRO} px-3.5 py-3 hover:-translate-y-0.5 hover:ring-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition ${cor.anel}`}
+                        className={`group relative flex items-center gap-3.5 rounded-2xl ${CARTAO_VIDRO} px-4 py-3.5 pdv-card-hover hover:ring-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition ${cor.anel}`}
                       >
                         <div
                           className={`relative w-12 h-12 rounded-2xl ${cor.bg} flex items-center justify-center text-white shrink-0 shadow-lg ${cor.brilho} ring-1 ring-white/30 group-hover:scale-105 transition-transform`}

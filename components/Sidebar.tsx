@@ -91,27 +91,27 @@ export default function Sidebar({ aberta, onFechar }: { aberta: boolean; onFecha
       )}
 
       <aside
-        className={`w-64 md:w-60 shrink-0 bg-gradient-to-b from-primary via-primary to-primary-dark text-white flex flex-col h-dvh md:h-screen fixed md:sticky top-0 left-0 z-50 overflow-hidden transition-transform duration-300 ease-out ${
+        className={`w-64 md:w-60 shrink-0 bg-gradient-to-b from-[#174B3B] via-primary to-[#0D3026] text-white flex flex-col h-dvh md:h-screen fixed md:sticky top-0 left-0 z-50 overflow-hidden transition-transform duration-300 ease-out ${
           aberta ? "translate-x-0" : "-translate-x-full"
         } md:translate-x-0`}
       >
         {/* fundo tech: grade fina e brilhos (atrás de todo o conteúdo) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 opacity-60"
+          className="pointer-events-none absolute inset-0 z-0 opacity-30"
           style={{
             backgroundImage:
               "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
-            backgroundSize: "28px 28px",
+            backgroundSize: "32px 32px",
           }}
         />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -right-20 z-0 w-64 h-64 rounded-full bg-info/25 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -right-20 z-0 w-64 h-64 rounded-full bg-accent/10 blur-3xl" />
 
         {/* ---------- Cabeçalho: logo, nome e status do caixa ---------- */}
         <div className="relative z-10 px-3 pt-3 pb-2.5 border-b border-white/10 shrink-0 overflow-hidden">
           <div className="pointer-events-none absolute -top-12 -left-10 w-40 h-40 rounded-full bg-accent/25 blur-2xl" />
           <div className="relative flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl overflow-hidden ring-2 ring-accent/60 shadow-[0_0_14px_-2px_rgba(224,151,47,0.6)] shrink-0">
+            <div className="w-9 h-9 rounded-xl overflow-hidden ring-2 ring-accent/60 shadow-[0_8px_22px_-8px_rgba(224,151,47,0.65)] shrink-0">
               <img src="/icon-192.png" alt="" className="w-full h-full object-cover" />
             </div>
             <div className="min-w-0 flex-1">
@@ -179,7 +179,7 @@ export default function Sidebar({ aberta, onFechar }: { aberta: boolean; onFecha
           className="relative z-10 px-3 pt-2 border-t border-white/10 shrink-0 space-y-1 bg-black/10 backdrop-blur-sm"
           style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}
         >
-          <div className="flex items-center gap-2.5 rounded-xl bg-gradient-to-br from-white/[0.12] to-black/20 ring-1 ring-white/15 px-2.5 py-1.5 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.7)]">
+          <div className="flex items-center gap-2.5 rounded-xl bg-gradient-to-br from-white/[0.12] to-black/20 ring-1 ring-white/15 px-2.5 py-1.5 shadow-[0_10px_28px_-16px_rgba(0,0,0,0.8)]">
             <div className="relative shrink-0">
               <div className="w-8 h-8 rounded-full bg-gradient-to-br from-accent to-accent-dark text-primary-dark font-bold text-xs flex items-center justify-center ring-2 ring-white/30 shadow-[0_0_12px_-2px_rgba(224,151,47,0.7)]">
                 {iniciais(usuario.nome)}
