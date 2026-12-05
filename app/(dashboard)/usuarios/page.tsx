@@ -51,7 +51,9 @@ export default function UsuariosPage() {
   useEffect(() => {
     carregar();
     // atualiza o status online/offline sem piscar a tela
-    const intervalo = setInterval(() => carregar(true), 15_000);
+    const intervalo = setInterval(() => {
+      if (!document.hidden) carregar(true);
+    }, 15_000);
     return () => clearInterval(intervalo);
   }, []);
 

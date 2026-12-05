@@ -333,7 +333,10 @@ export default function InicioPage() {
 
     carregar();
     // atualiza sozinho: outra pessoa pode ter aberto/fechado o caixa ou feito uma venda
-    const intervalo = setInterval(carregar, 60_000);
+    // com a aba escondida não consulta (poupa o servidor); ao voltar, atualiza no próximo ciclo
+    const intervalo = setInterval(() => {
+      if (!document.hidden) carregar();
+    }, 60_000);
     return () => {
       ativo = false;
       clearInterval(intervalo);

@@ -40,7 +40,9 @@ export default function CaixaStatusBadge({
 
     buscar();
     // reconsulta a cada 30s pra refletir se alguém abriu/fechou o caixa em outra aba/dispositivo
-    const intervalo = setInterval(buscar, 30_000);
+    const intervalo = setInterval(() => {
+      if (!document.hidden) buscar();
+    }, 30_000);
     return () => {
       ativo = false;
       clearInterval(intervalo);
