@@ -542,3 +542,178 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     animation: none;
   }
 }
+
+
+/* ---------- Refinamento global das telas ---------- */
+.pdv-screen-shell {
+  min-height: 100%;
+}
+
+.pdv-screen-shell > div:not(.pdv-page-header) {
+  min-width: 0;
+}
+
+/* Área de conteúdo das telas: mais respiro no desktop, sem desperdiçar espaço no caixa. */
+.pdv-screen-shell .p-4.md\:p-8 {
+  padding-top: 1.25rem;
+  padding-bottom: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .pdv-screen-shell .p-4.md\:p-8 {
+    padding-top: 1.5rem;
+    padding-bottom: 2.25rem;
+  }
+}
+
+/* Cartões de trabalho comuns. O seletor exige elemento de bloco para não afetar botões/chips. */
+.pdv-screen-shell section.rounded-2xl.border,
+.pdv-screen-shell div.rounded-2xl.border,
+.pdv-screen-shell article.rounded-2xl.border {
+  box-shadow: 0 14px 34px -24px rgba(15, 51, 42, .48);
+  border-color: color-mix(in srgb, var(--border) 82%, white);
+}
+
+.pdv-screen-shell section.rounded-2xl.border:hover,
+.pdv-screen-shell div.rounded-2xl.border:hover,
+.pdv-screen-shell article.rounded-2xl.border:hover {
+  border-color: color-mix(in srgb, var(--primary) 16%, var(--border));
+}
+
+/* Campos de todas as telas seguem a mesma linguagem do campo .input. */
+.pdv-screen-shell input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.pdv-screen-shell select,
+.pdv-screen-shell textarea {
+  border-color: color-mix(in srgb, var(--border) 88%, transparent);
+  background-color: color-mix(in srgb, var(--surface) 96%, transparent);
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease, transform .18s ease;
+}
+
+.pdv-screen-shell input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):hover,
+.pdv-screen-shell select:hover,
+.pdv-screen-shell textarea:hover {
+  border-color: color-mix(in srgb, var(--primary) 24%, var(--border));
+}
+
+.pdv-screen-shell input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+.pdv-screen-shell select:focus,
+.pdv-screen-shell textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 11%, transparent);
+  background-color: var(--surface);
+}
+
+/* Tabelas: cabeçalho fixo visualmente mais limpo e linhas com leitura rápida. */
+.pdv-screen-shell table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.pdv-screen-shell thead th {
+  background: color-mix(in srgb, var(--primary-soft) 82%, var(--surface));
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.pdv-screen-shell tbody tr {
+  transition: background-color .16s ease;
+}
+
+.pdv-screen-shell tbody tr:hover {
+  background: color-mix(in srgb, var(--primary-soft) 55%, transparent);
+}
+
+/* Números financeiros ficam mais fáceis de escanear. */
+.pdv-screen-shell .tabular-nums,
+.pdv-screen-shell .font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Blocos de filtro/resumo: aparência de painel, sem excesso de contorno. */
+.pdv-screen-shell .space-y-4 > .bg-surface.border,
+.pdv-screen-shell .space-y-5 > .bg-surface.border {
+  box-shadow: 0 12px 30px -24px rgba(15, 51, 42, .5);
+}
+
+/* PDV: fundo operacional neutro e área de pagamento visualmente prioritária. */
+.pdv-screen-shell .bg-gradient-to-br.from-\[\#CFE1F4\] {
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 30rem),
+    linear-gradient(135deg, #F7FAF8 0%, #EFF5F1 52%, #E8F1EC 100%);
+}
+
+/* Cartão de produto no PDV. */
+.pdv-screen-shell button.group {
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease, background-color .16s ease;
+}
+
+/* Barra móvel superior. */
+@media (max-width: 767px) {
+  .pdv-screen-shell .p-4.md\:p-8 {
+    padding: 1rem;
+  }
+
+  .pdv-screen-shell .overflow-x-auto {
+    scrollbar-width: thin;
+  }
+}
+
+/* Modais: superfície mais profunda e consistente com o restante do sistema. */
+.pdv-screen-shell [role="dialog"] {
+  border-color: color-mix(in srgb, var(--border) 75%, white);
+  box-shadow: 0 30px 80px -35px rgba(15, 51, 42, .55);
+}
+
+/* Estados de foco/erro sem aparência "crua" do navegador. */
+.pdv-screen-shell [aria-invalid="true"] {
+  border-color: color-mix(in srgb, var(--danger) 65%, var(--border));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 10%, transparent);
+}
+
+/* Separadores discretos. */
+.pdv-screen-shell hr {
+  border-color: color-mix(in srgb, var(--border) 75%, transparent);
+}
+
+/* Respeita usuários que reduziram movimento. */
+@media (prefers-reduced-motion: reduce) {
+  .pdv-screen-shell input,
+  .pdv-screen-shell select,
+  .pdv-screen-shell textarea,
+  .pdv-screen-shell button,
+  .pdv-screen-shell tbody tr {
+    transition: none !important;
+  }
+}
+
+.pdv-operacao {
+  background:
+    radial-gradient(circle at 88% 4%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 26rem),
+    linear-gradient(135deg, #F8FAF8 0%, #F0F6F2 52%, #E9F2ED 100%) !important;
+}
+
+.pdv-operacao .input {
+  min-height: 2.75rem;
+  border-radius: .875rem;
+  box-shadow: 0 8px 20px -18px rgba(15,51,42,.55);
+}
+
+.pdv-operacao .input:focus {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 12%, transparent), 0 8px 20px -18px rgba(15,51,42,.55);
+}
+
+.pdv-operacao .pdv-surface {
+  border-radius: 1.25rem;
+}
+
+.pdv-operacao .pdv-surface h2,
+.pdv-operacao .pdv-surface h3 {
+  letter-spacing: -.015em;
+}
+
+.pdv-operacao [role="dialog"] {
+  border-radius: 1.5rem;
+}

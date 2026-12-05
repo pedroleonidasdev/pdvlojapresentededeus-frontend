@@ -12,11 +12,11 @@ import { Loader2, X } from "lucide-react";
 
 /** Botão principal (ação mais importante da tela). */
 export const BOTAO_PRIMARIO =
-  "inline-flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-primary-dark text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md shadow-primary/30 ring-1 ring-white/10 hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:brightness-100";
+  "inline-flex items-center justify-center gap-2 bg-gradient-to-br from-primary to-primary-dark text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-[0_10px_24px_-12px_rgba(15,51,42,.75)] ring-1 ring-white/15 hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition duration-200 disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:brightness-100";
 
 /** Botão secundário (ferramentas, ações auxiliares). */
 export const BOTAO_SECUNDARIO =
-  "inline-flex items-center justify-center gap-2 bg-surface border border-border hover:bg-primary-soft text-foreground text-sm font-medium px-3.5 py-2.5 rounded-xl transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 bg-surface/90 border border-border/80 hover:border-primary/30 hover:bg-primary-soft text-foreground text-sm font-medium px-3.5 py-2.5 rounded-xl shadow-sm transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50";
 
 /** Botão de ícone na linha da tabela (editar e afins). */
 export const BOTAO_ICONE =
@@ -28,14 +28,14 @@ export const BOTAO_ICONE_PERIGO =
 
 /** Cartão/tabela com a sombra suave padrão. */
 export const CARTAO =
-  "bg-surface border border-border/70 rounded-2xl overflow-hidden shadow-[0_10px_30px_-18px_rgba(15,51,42,0.35)]";
+  "bg-surface/95 border border-border/70 rounded-2xl overflow-hidden shadow-[0_14px_34px_-22px_rgba(15,51,42,0.5)]";
 
 /** Cabeçalho (thead) das tabelas. */
-export const THEAD = "bg-primary-soft border-b border-border/70";
+export const THEAD = "bg-primary-soft/80 border-b border-border/70";
 export const TH = "px-4 py-3 font-semibold text-[11px] uppercase tracking-wider text-muted";
 
 /** Linha da tabela (hover suave). */
-export const TR = "border-b border-border/50 last:border-0 transition-colors hover:bg-primary-soft/50";
+export const TR = "border-b border-border/50 last:border-0 transition-colors hover:bg-primary-soft/70";
 
 /* ---------------- componentes ---------------- */
 

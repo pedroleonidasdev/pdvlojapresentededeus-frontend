@@ -91,14 +91,14 @@ export default function Sidebar({ aberta, onFechar }: { aberta: boolean; onFecha
       )}
 
       <aside
-        className={`w-64 md:w-60 shrink-0 bg-gradient-to-b from-[#174B3B] via-primary to-[#0D3026] text-white flex flex-col h-dvh md:h-screen fixed md:sticky top-0 left-0 z-50 overflow-hidden transition-transform duration-300 ease-out ${
+        className={`w-64 md:w-60 shrink-0 bg-gradient-to-b from-[#173F34] via-primary-dark to-[#0B2821] text-white flex flex-col h-dvh md:h-screen fixed md:sticky top-0 left-0 z-50 overflow-hidden transition-transform duration-300 ease-out ${
           aberta ? "translate-x-0" : "-translate-x-full"
         } md:translate-x-0`}
       >
         {/* fundo tech: grade fina e brilhos (atrás de todo o conteúdo) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 opacity-30"
+          className="pointer-events-none absolute inset-0 z-0 opacity-[0.08]"
           style={{
             backgroundImage:
               "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
@@ -109,7 +109,7 @@ export default function Sidebar({ aberta, onFechar }: { aberta: boolean; onFecha
 
         {/* ---------- Cabeçalho: logo, nome e status do caixa ---------- */}
         <div className="relative z-10 px-3 pt-3 pb-2.5 border-b border-white/10 shrink-0 overflow-hidden">
-          <div className="pointer-events-none absolute -top-12 -left-10 w-40 h-40 rounded-full bg-accent/25 blur-2xl" />
+          <div className="pointer-events-none absolute -top-12 -left-10 w-40 h-40 rounded-full bg-accent/15 blur-3xl" />
           <div className="relative flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl overflow-hidden ring-2 ring-accent/60 shadow-[0_8px_22px_-8px_rgba(224,151,47,0.65)] shrink-0">
               <img src="/icon-192.png" alt="" className="w-full h-full object-cover" />
@@ -176,7 +176,7 @@ export default function Sidebar({ aberta, onFechar }: { aberta: boolean; onFecha
 
         {/* ---------- Usuário e ações ---------- */}
         <div
-          className="relative z-10 px-3 pt-2 border-t border-white/10 shrink-0 space-y-1 bg-black/10 backdrop-blur-sm"
+          className="relative z-10 px-3 pt-2 border-t border-white/10 shrink-0 space-y-1 bg-black/15 backdrop-blur-md"
           style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}
         >
           <div className="flex items-center gap-2.5 rounded-xl bg-gradient-to-br from-white/[0.12] to-black/20 ring-1 ring-white/15 px-2.5 py-1.5 shadow-[0_10px_28px_-16px_rgba(0,0,0,0.8)]">

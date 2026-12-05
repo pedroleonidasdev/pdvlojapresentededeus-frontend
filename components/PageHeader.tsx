@@ -23,7 +23,7 @@ export default function PageHeader({
   const mostrarVoltar = pathname !== "/inicio";
 
   return (
-    <div className={`pdv-page-header relative flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${compact ? "px-4 py-2.5 sm:px-6 sm:py-3" : "px-4 py-4 sm:px-8 sm:py-5"} border-b border-border/70 bg-surface/95 backdrop-blur-md overflow-hidden` }>
+    <div className={`pdv-page-header relative flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${compact ? "px-4 py-2.5 sm:px-6 sm:py-3" : "px-4 py-4 sm:px-8 sm:py-5"} border-b border-border/70 bg-surface/92 backdrop-blur-xl overflow-hidden shadow-[0_8px_28px_-24px_rgba(15,51,42,.55)]` }>
       <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary via-accent to-primary" />
       <div className="min-w-0 flex items-start gap-2.5">
         {mostrarVoltar && (
@@ -47,7 +47,7 @@ export default function PageHeader({
           </button>
         )}
         <div className="min-w-0">
-          <div className="pdv-kicker mb-0.5">Presente de Deus</div>
+          <div className="pdv-kicker mb-1">Presente de Deus</div>
           <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground truncate">{title}</h1>
           {subtitle && !compact && <p className="text-sm text-muted mt-0.5">{subtitle}</p>}
         </div>

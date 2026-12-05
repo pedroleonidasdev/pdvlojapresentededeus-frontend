@@ -97,7 +97,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           className="pdv-page flex-1 min-h-0 min-w-0 overflow-y-auto"
           style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
         >
-          {children}
+          <div className="pdv-screen-shell">{children}</div>
         </main>
       </div>
     </div>
