@@ -4,14 +4,14 @@
   /* Fundo azul (mesma família do --info, o azul de Trocas/Faturamento). Surface
      segue num marfim quente de propósito — o contraste quente/frio contra o
      fundo azul faz os cards "saltarem" do fundo. */
-  --background: #CFE2F4;
-  --surface: #FFFBF3;
-  --surface-alt: #FBF0DC;
-  --foreground: #16212C;
-  --muted: #4F6A86;
+  --background: #F2F5F3;
+  --surface: #FFFFFF;
+  --surface-alt: #F7F3EA;
+  --foreground: #17221D;
+  --muted: #617068;
   /* Borda saturada: precisa se destacar contra o fundo azul e contra o marfim
      do surface, então não pode ser um tom quase neutro. */
-  --border: #7BA6D1;
+  --border: #D7E1DB;
 
   --primary: #1B4D3E;
   --primary-dark: #0F332A;
@@ -20,18 +20,18 @@
 
   /* Bordô litúrgico — segunda cor de destaque, usada em cartão de crédito,
      badges de categoria e detalhes que antes ficavam neutros. */
-  --secondary: #7C2A3A;
-  --secondary-dark: #5A1E2A;
-  --secondary-light: #F3E1E4;
+  --secondary: #6B3D49;
+  --secondary-dark: #512D36;
+  --secondary-light: #F2E6E9;
 
   --accent: #E0972F;
   --accent-dark: #B8791F;
   --accent-light: #FBEBD3;
 
   /* Azul para Pix / débito e outros destaques informativos. */
-  --info: #2B6CA3;
-  --info-dark: #1F5280;
-  --info-light: #DCEAF5;
+  --info: #3B6F91;
+  --info-dark: #2C5873;
+  --info-light: #E4EEF3;
 
   --danger: #B94A3B;
   --danger-light: #F6E4E0;
@@ -111,6 +111,69 @@ body {
 /* impressoras térmicas não fiscais de 80mm usam bobina com essa largura;
    "auto" na altura deixa o comprovante ter o tamanho que precisar. A regra @page
    precisa ficar fora do @media print — aninhada, alguns navegadores/PDFs ignoram. */
+
+/* ---------- Sistema visual premium ---------- */
+::selection {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--foreground);
+}
+
+button, a, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: color-mix(in srgb, var(--background) 82%, white); }
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--primary) 25%, var(--border));
+  border: 3px solid color-mix(in srgb, var(--background) 82%, white);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--primary) 42%, var(--border)); }
+
+.pdv-page {
+  background:
+    radial-gradient(circle at 90% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 28rem),
+    linear-gradient(180deg, #F8FAF8 0%, var(--background) 100%);
+}
+
+.pdv-surface {
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border) 78%, white);
+  box-shadow: 0 14px 35px -28px rgba(15, 51, 42, .55), 0 2px 8px -6px rgba(15, 51, 42, .18);
+}
+
+.pdv-card-hover {
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background-color .18s ease;
+}
+.pdv-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--primary) 22%, var(--border));
+  box-shadow: 0 20px 40px -28px rgba(15, 51, 42, .62), 0 5px 14px -10px rgba(15, 51, 42, .18);
+}
+
+.pdv-kicker {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.pdv-table-row { transition: background-color .15s ease; }
+.pdv-table-row:hover { background: color-mix(in srgb, var(--primary-soft) 60%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pdv-card-hover { transition: none; }
+  .pdv-card-hover:hover { transform: none; }
+}
+
 @page {
   size: 80mm auto;
   margin: 0;
